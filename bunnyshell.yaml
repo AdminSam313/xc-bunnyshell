@@ -1,0 +1,21 @@
+kind: Environment
+name: xc-deploy
+type: primary
+components:
+  - kind: Application
+    name: xc-builder
+    gitRepo: https://github.com/AdminSam313/xc-bunnyshell.git
+    gitBranch: main
+    gitApplicationPath: .
+    dockerCompose:
+      build:
+        context: .
+        dockerfile: Dockerfile
+      environment:
+        SSH_PRIVATE_KEY: "{{ env.vars.SSH_PRIVATE_KEY }}"
+      restart: "no"
+    hosts: []
+environmentVariables:
+  - name: SSH_PRIVATE_KEY
+    value: ""
+    secret: true
